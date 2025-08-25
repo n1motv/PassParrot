@@ -1,0 +1,212 @@
+/* === PassParrot — Dark Minimal === */
+QWidget {
+    background: #11131A;
+    color: #E9EDF7;
+    font-family: "Segoe UI", "Inter", system-ui, Arial;
+    font-size: 13px;
+}
+
+/* Bars */
+QToolBar, QMenuBar, QStatusBar {
+    background: #171A21;
+    color: #AAB7D6;
+    border: 0;
+}
+QToolBar { padding: 8px 10px; }
+QToolBar QWidget { margin-right: 8px; }
+QStatusBar { border-top: 1px solid #23293A; }
+QMenu {
+    background: #151923; color: #E9EDF7;
+    border: 1px solid #27314A; border-radius: 8px; padding: 6px;
+}
+QMenu::item { padding: 8px 12px; border-radius: 6px; }
+QMenu::item:selected { background: #222C46; }
+
+/* Inputs */
+QLineEdit, QPlainTextEdit, QTextEdit, QComboBox, QSpinBox {
+    background: #151923;
+    border: 1px solid #2A3042;
+    border-radius: 8px;
+    padding: 8px 10px;
+    selection-background-color: #2A3870;
+    selection-color: #FFFFFF;
+}
+QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QComboBox:focus, QSpinBox:focus {
+    border: 1px solid #4C6EF5;
+}
+
+/* Combo popup */
+QComboBox QAbstractItemView {
+    background: #151923; color: #E9EDF7;
+    border: 1px solid #2A3042; border-radius: 8px;
+    selection-background-color: #222C46;
+    outline: 0;
+}
+QComboBox::drop-down { width: 22px; border: none; background: transparent; }
+
+/* Buttons */
+QPushButton {
+    background: #4C6EF5;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 600;
+}
+QPushButton:hover   { background: #3C5EEA; }
+QPushButton:pressed { background: #2F4FD3; }
+QPushButton:disabled{ background: #333A52; color: #95A0BB; }
+
+/* Lists */
+QListWidget {
+    background: #151923;
+    border: 1px solid #2A3042;
+    border-radius: 8px;
+}
+QListWidget::item { padding: 8px 10px; margin: 4px 6px; border-radius: 6px; }
+QListWidget::item:selected {
+    background: #202A48;
+    color: #E9EDF7;
+    border: 1px solid #3A4D9E;
+}
+
+/* Scrollbars (discrets) */
+QScrollBar:vertical { background: transparent; width: 10px; margin: 8px 4px; }
+QScrollBar::handle:vertical { background: #27314A; border-radius: 6px; min-height: 24px; }
+QScrollBar::handle:vertical:hover { background: #2E3B5C; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 4px 8px; }
+QScrollBar::handle:horizontal { background: #27314A; border-radius: 6px; min-width: 24px; }
+/* Laissons le délégué gérer le survol/sélection, pas le style par défaut */
+QListWidget::item:selected { background: transparent; }
+QListWidget::item { margin: 0; border: none; }
+
+/* Dialogs plus “app-like” */
+QDialog#AuthDialog {
+    border-radius: 12px;
+}
+QDialog#AuthDialog QLabel {
+    font-size: 13px;
+}
+QDialog#AuthDialog QLineEdit,
+QDialog#AuthDialog QComboBox {
+    min-height: 36px;
+}
+QDialog#AuthDialog QPushButton {
+    min-height: 36px;
+}
+
+QToolButton {
+    border: none;
+    font-size: 16px;
+    padding: 0 6px;
+}
+QToolButton:hover { background: rgba(0,0,0,0.05); }
+
+/* Titre de section du dialogue d'auth */
+QDialog#AuthDialog QLabel#AccountLabel {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    qproperty-alignment: AlignHCenter;
+}
+
+/* Flèches QSpinBox : visibles, sans changer l'input */
+QAbstractSpinBox::up-button,
+QAbstractSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 24px;
+    border: none;
+    background: rgba(255,255,255,0.06);
+    margin: 1px 1px 1px 0;
+    border-left: 1px solid rgba(255,255,255,0.10);
+}
+QAbstractSpinBox::down-button { subcontrol-position: bottom right; }
+
+QAbstractSpinBox::up-button:hover,
+QAbstractSpinBox::down-button:hover { background: rgba(255,255,255,0.12); }
+QAbstractSpinBox::up-button:pressed,
+QAbstractSpinBox::down-button:pressed { background: rgba(255,255,255,0.18); }
+
+QAbstractSpinBox::up-arrow,
+QAbstractSpinBox::down-arrow {
+    width: 12px; height: 12px;    /* flèches plus lisibles */
+}
+
+/* === Combo (button) === */
+QComboBox {
+    background: #151923;
+    color: #E9EDF7;
+    border: 1px solid #2A3042;
+    border-radius: 10px;
+    padding: 6px 12px;
+    padding-right: 28px;           /* espace pour la flèche native */
+}
+QComboBox:focus { border-color: #4C6EF5; }
+QComboBox::drop-down {
+    width: 26px;
+    background: transparent;
+    border: 0;                     /* pas de séparateur moche */
+}
+
+/* === Combo (popup/list) === */
+QComboBox QAbstractItemView {
+    background: #0F1320;
+    color: #E9EDF7;
+    border: 1px solid #2A3042;
+    border-radius: 12px;
+    padding: 6px;                  /* “coussin” autour des items */
+    outline: 0;
+}
+QComboBox QAbstractItemView::item {
+    background: transparent;
+    margin: 2px 0;                 /* espace entre items -> look “pill” */
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+QComboBox QAbstractItemView::item:hover {
+    background: rgba(76,110,245,0.14);
+}
+QComboBox QAbstractItemView::item:selected {
+    background: #4C6EF5;
+    color: #FFFFFF;
+}
+
+/* ajoute dans les deux thèmes, si tu aimes l’effet */
+QComboBox QAbstractItemView::item:selected {
+    border-left: 3px solid #4C6EF5;
+    padding-left: 9px;   /* compense le border-left */
+}
+
+QMenu {
+    background: #151923;
+    color: #E9EDF7;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 12px;
+    padding: 6px;
+    outline: 0;
+}
+QMenu::item { padding: 10px 12px; border-radius: 10px; }
+QMenu::item:selected { background: #222C46; color: #E9EDF7; }
+
+/* Hero */
+QFrame#Hero {
+  background: transparent;
+  border: 1px solid rgba(76,110,245,0.18); /* #4C6EF5 */
+  border-radius: 14px;
+}
+#HeroLogo { background: transparent; }
+#HeroTitle { color: #E9EDF7; font-size: 22px; font-weight: 700; }
+#HeroSubtitle { color: #9AA6BF; font-size: 13px; }
+
+/* Signature au centre de la status bar */
+QStatusBar QLabel#Signature { color: #E9EDF7; }
+QStatusBar QLabel#Signature:hover { color: #4C6EF5; text-decoration: underline; }
+
+AuditDialog QTableWidget {
+  alternate-background-color: rgba(255,255,255,0.03);
+  background: transparent;
+}
+AuditDialog QHeaderView::section {
+  background: rgba(255,255,255,0.06);
+}

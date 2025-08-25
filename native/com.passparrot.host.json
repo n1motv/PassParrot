@@ -1,0 +1,11 @@
+{
+    "name": "com.passparrot.host",
+    "description": "PassParrot Native Messaging Host",
+    "path": "D:\\AegisPass\\native\\pp_host.py",
+    "type": "stdio",
+    "allowed_origins": [
+      "chrome-extension://__EXTENSION_ID__/",
+      "moz-extension://__EXTENSION_ID__/"
+    ]
+  }
+  
